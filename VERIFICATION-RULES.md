@@ -1,4 +1,4 @@
-# CRL-CROSS-SEAL-001 — Verification Rules (Amendment 1)
+# CRL-CROSS-SEAL-001 — Verification Rules (Amendment 2)
 
 Pinned rules for record **CRL-CROSS-SEAL-001** (Code Review Lite verdict over a
 fresh synthetic challenge repository), under CROSSCHECK-1.0
@@ -377,6 +377,9 @@ In addition to the SPECIFICATION.md list, both parties run:
   object missing `findings_sha256` or `top_findings_sha256` → rejected;
   any undeclared property in a committed object → rejected; any count
   above 9007199254740991 → rejected.
+- Schema negatives (Amendment 2): a digest or nonce of 64 hex chars plus a
+  trailing newline → rejected (length constraint, engine-independent); a
+  challenge_id of 32 hex chars plus a trailing newline → rejected.
 - Generator negative (Amendment 1): regenerate inputs from a different
   challenge_id → manifest mismatch against the sealed inventory.
 
